@@ -47,7 +47,7 @@ export interface Photo {
   memory?: string;
 }
 
-export type MilestoneIcon = 'ring' | 'cheers' | 'sparkles';
+export type MilestoneIcon = 'ring' | 'cheers' | 'sparkles' | 'plane' | 'cake';
 
 export interface TimelineMilestone {
   id: string;
@@ -874,6 +874,17 @@ export const PHOTOS: readonly Photo[] = [
 
 export const TIMELINE: readonly TimelineMilestone[] = [
   {
+    id: 'prenup',
+    emoji: '\u{1F4F8}',
+    icon: 'sparkles',
+    dateLabel: 'October 12, 2024',
+    date: '2024-10-12',
+    title: 'Practice Run in a Garden',
+    description:
+      'A garden, a lake and a little boat. We posed like a married couple two months early, and honestly, we were naturals.',
+    highlights: ['Matching sunglasses', 'Forehead kisses', 'One small boat'],
+  },
+  {
     id: 'i-do',
     emoji: '\u{1F48D}',
     icon: 'ring',
@@ -881,29 +892,96 @@ export const TIMELINE: readonly TimelineMilestone[] = [
     date: '2024-12-27',
     title: 'The Day We Said I Do',
     description:
-      'Surrounded by the people we love most, we made the best promise of our lives. Two hearts, one vow, and a forever that started right there.',
-    highlights: ['Vows that made everyone cry', 'A first dance under string lights', 'Confetti for days'],
+      'You walked down the aisle, our families filled the frame, and I officially became the luckiest man in any room.',
+    highlights: ['The most beautiful bride', 'Both families, one photo', 'Officially Mr. & Mrs.'],
   },
   {
-    id: 'year-one',
-    emoji: '\u{1F942}',
-    icon: 'cheers',
-    dateLabel: 'Year 1',
-    title: 'Building Our Life Together',
+    id: 'hongkong',
+    emoji: '\u{2708}',
+    icon: 'plane',
+    dateLabel: 'August 2025',
+    date: '2025-08-12',
+    title: 'First Stamp in the Passport',
     description:
-      'Our first home, our first Christmas as Mr. & Mrs., a honeymoon on black sand and a hundred ordinary evenings that turned out to be extraordinary.',
-    highlights: ['Our first home', 'Honeymoon adventures', 'Sunday morning rituals'],
+      'Our first trip abroad: Disneyland by day and by night, the Peak Tram and the Hong Kong skyline. Very grown-up, apart from the Minnie ears.',
+    highlights: ['Disneyland castle', 'Peak Tram', 'City lights'],
+  },
+  {
+    id: 'palawan',
+    emoji: '\u{1F6F6}',
+    icon: 'plane',
+    dateLabel: 'November 2025',
+    date: '2025-11-23',
+    title: 'Paddling in Palawan',
+    description:
+      'Limestone peaks, turquoise lagoons and one red kayak. We stayed in the same rhythm, mostly.',
+    highlights: ['Kayak partners', 'Lagoon views', 'Wildlife visit'],
+  },
+  {
+    id: 'first-anniversary',
+    emoji: '\u{1F420}',
+    icon: 'cheers',
+    dateLabel: 'December 27, 2025',
+    date: '2025-12-27',
+    title: 'Year One, Under the Sea',
+    description:
+      'Our first anniversary at Ocean Park. You were sick and hid it behind that smile. In sickness and in health arrived right on schedule.',
+    highlights: ['Ocean Park', 'Brave smile', 'First anniversary'],
+  },
+  {
+    id: 'newyear',
+    emoji: '\u{1F98C}',
+    icon: 'cheers',
+    dateLabel: 'January 1, 2026',
+    date: '2026-01-01',
+    title: 'New Year, Same Favorite Person',
+    description:
+      'No crowds and no traffic, just gold balloons, a table full of food and one very festive reindeer.',
+    highlights: ['Pajama-shorts dress code', 'Reindeer antlers', 'Midnight pouts'],
+  },
+  {
+    id: 'boracay',
+    emoji: '\u{1F3DD}',
+    icon: 'plane',
+    dateLabel: 'March 2026',
+    date: '2026-03-04',
+    title: 'Boracay, All of It',
+    description:
+      'Sunsets, muddy ATVs, a bath in a giant cooking pot and parasailing. We did not believe in resting.',
+    highlights: ['ATV mud', 'Kawa bath', 'Parasailing'],
+  },
+  {
+    id: 'camotes',
+    emoji: '\u{1F30A}',
+    icon: 'sparkles',
+    dateLabel: 'June 17, 2026',
+    date: '2026-06-17',
+    title: 'Island Time in Camotes',
+    description:
+      'Off to Camotes with my high school friends, plus sea, lake and signs that did the captioning for us.',
+    highlights: ['Santiago Bay', 'Lake Danao', 'Mangodlong Rock'],
+  },
+  {
+    id: 'birthday',
+    emoji: '\u{1F382}',
+    icon: 'cake',
+    dateLabel: 'August 2026',
+    date: '2026-08-06',
+    title: 'A Birthday Gone Wild',
+    description:
+      'My birthday at Cebu Safari with Mama and your besties along. Parrots, koi and jungle walks, and I still only had eyes for you.',
+    highlights: ['Birthday boy', 'Feathery photobombers', 'Mirror kisses'],
   },
   {
     id: 'two-years',
-    emoji: '✨',
+    emoji: '\u{2728}',
     icon: 'sparkles',
     dateLabel: 'December 27, 2026',
     date: '2026-12-27',
     title: '2 Years of Love, Laughter & Adventure',
     description:
-      'Two years of inside jokes, passport stamps and choosing each other every single day. This is only the beginning of our story.',
-    highlights: ['Paris, finally', 'Countless date nights', 'Still falling for you'],
+      'Two years of inside jokes, island hopping and choosing each other every single day. This is only the beginning of our story.',
+    highlights: ['Still falling for you', 'Still taking your photos', 'Still asking for retakes'],
   },
 ];
 

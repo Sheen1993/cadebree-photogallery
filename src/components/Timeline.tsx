@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { BookHeart, Gem, Heart, Sparkles, Wine, type LucideIcon } from 'lucide-react';
+import { BookHeart, Cake, Gem, Heart, Plane, Sparkles, Wine, type LucideIcon } from 'lucide-react';
 import { TIMELINE, type MilestoneIcon, type TimelineMilestone } from '../data/galleryData';
 import { daysUntil, parseIsoDate } from '../utils/date';
 import SectionHeading from './SectionHeading';
@@ -12,6 +12,8 @@ const ICONS: Record<MilestoneIcon, LucideIcon> = {
   ring: Gem,
   cheers: Wine,
   sparkles: Sparkles,
+  plane: Plane,
+  cake: Cake,
 };
 
 function CountdownBadge({ date }: { date: string }) {
