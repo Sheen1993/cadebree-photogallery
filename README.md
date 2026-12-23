@@ -82,7 +82,7 @@ Reusable classes live in [`src/index.css`](src/index.css):
 
 Everything lives in [`src/data/galleryData.ts`](src/data/galleryData.ts).
 
-**Gallery photos:** these are your own photos from the shared Google Drive folder, saved in `public/photos/<album>/` at two sizes. The large copy (longest side 1600px) is for the lightbox, and the copy in `thumbs/` (800px) is for the grid. The albums are `boracay`, `hongkong`, `prenup`, `wedding` and `palawan`. To add a photo, save both sizes as `<album>-NN.jpg` and add an entry to `PHOTOS`:
+**Gallery photos:** these are your own photos from the shared Google Drive folder, saved in `public/photos/<album>/` at two sizes. The large copy (longest side 1600px) is for the lightbox, and the copy in `thumbs/` (800px) is for the grid. The albums are `boracay`, `hongkong`, `prenup`, `wedding`, `palawan`, `newyear`, `camotes` and `cebusafari`. To add a photo, save both sizes as `<album>-NN.jpg` and add an entry to `PHOTOS`:
 
 ```ts
 {
@@ -106,7 +106,7 @@ Album names, tab order and each album's story live in `ALBUMS`. `PHOTOS` is in d
 
 ## Interactions
 
-- **Gallery filters:** All Photos, Boracay Escapade, First International Trip, Our Prenup, Our Wedding and Palawan, each with a count.
+- **Gallery filters:** All Photos, Boracay Escapade, First International Trip, Our Prenup, Our Wedding, Palawan, New Year’s Eve In, Camotes Getaway and Birthday Safari, each with a count.
 - **Lightbox:** click any photo to open it. Browse with **← / →**, close with **Esc** or by clicking the backdrop, or swipe on touch devices. Focus stays inside the modal and returns to the photo when it closes.
 - **Love notes:** tap a card to flip it and reveal a promise.
 - **Reduced motion:** with the OS "reduce motion" setting on, the floating hearts, the GSAP scroll effects and the Framer Motion transitions are all turned off.

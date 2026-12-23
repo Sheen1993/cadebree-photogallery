@@ -36,7 +36,7 @@ function FilterBar({
       <div
         role="group"
         aria-label="Filter photos by category"
-        className="glass-card mx-auto flex w-max gap-1 rounded-full p-1.5 sm:flex-wrap sm:justify-center"
+        className="glass-card mx-auto flex w-max gap-1 rounded-full p-1.5 sm:w-fit sm:max-w-full sm:flex-wrap sm:justify-center sm:rounded-3xl"
       >
         {GALLERY_FILTERS.map((filter) => {
           const isActive = filter.id === active;
