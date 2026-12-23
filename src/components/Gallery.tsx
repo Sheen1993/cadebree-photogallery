@@ -1,10 +1,9 @@
 import { useCallback, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Calendar, Camera, Heart, Images, MapPin, Maximize2 } from 'lucide-react';
+import { Camera, Heart, Images } from 'lucide-react';
 import { ALBUMS, GALLERY_FILTERS, PHOTOS, type GalleryFilter, type Photo } from '../data/galleryData';
-import { formatDate } from '../utils/date';
-import FadeImage from './FadeImage';
+import PhotoBook from './PhotoBook';
 import PhotoModal, { type SlideDirection } from './PhotoModal';
 import SectionHeading from './SectionHeading';
 
@@ -75,62 +74,12 @@ function FilterBar({
   );
 }
 
-function PhotoCard({ photo, index, onOpen }: { photo: Photo; index: number; onOpen: () => void }) {
-  return (
-    <motion.div
-      className="mb-5 break-inside-avoid"
-      initial={{ opacity: 0, y: 30, scale: 0.97 }}
-      whileInView={{ opacity: 1, y: 0, scale: 1 }}
-      viewport={{ once: true, margin: '-40px' }}
-      transition={{ duration: 0.6, delay: (index % 3) * 0.08, ease: [0.22, 1, 0.36, 1] }}
-    >
-      <button
-        type="button"
-        onClick={onOpen}
-        aria-label={`Open “${photo.title}”`}
-        className="glass-card gradient-border group block w-full rounded-3xl p-2 text-left transition-all duration-500 ease-out hover:-translate-y-1 hover:shadow-glow-lg"
-      >
-        <div className="relative overflow-hidden rounded-2xl">
-          <FadeImage
-            src={photo.thumbnail}
-            alt={photo.alt}
-            width={photo.width}
-            height={photo.height}
-            imgClassName="transition-transform duration-700 ease-out group-hover:scale-105"
-          />
-
-          {/* Hover overlay */}
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-900/75 via-slate-900/10 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100 [@media(hover:none)]:opacity-100" />
-
-          <span className="pointer-events-none absolute right-3 top-3 flex h-9 w-9 scale-75 items-center justify-center rounded-full bg-white/80 text-slate-700 opacity-0 shadow-md backdrop-blur transition-all duration-500 group-hover:scale-100 group-hover:opacity-100">
-            <Maximize2 className="h-4 w-4" aria-hidden="true" />
-          </span>
-
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 translate-y-4 p-4 text-white opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 [@media(hover:none)]:translate-y-0 [@media(hover:none)]:opacity-100 sm:p-5">
-            <h3 className="font-display text-xl font-bold leading-tight drop-shadow">{photo.title}</h3>
-            <p className="mt-1 line-clamp-2 text-sm text-white/90">{photo.caption}</p>
-            <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-white/85">
-              <span className="inline-flex items-center gap-1.5">
-                <Calendar className="h-3.5 w-3.5 text-love-sky" aria-hidden="true" />
-                {formatDate(photo.date, 'short')}
-              </span>
-              {photo.location && (
-                <span className="inline-flex items-center gap-1.5">
-                  <MapPin className="h-3.5 w-3.5 text-love-lilac" aria-hidden="true" />
-                  {photo.location}
-                </span>
-              )}
-            </div>
-          </div>
-        </div>
-      </button>
-    </motion.div>
-  );
-}
-
 export default function Gallery() {
   const [filter, setFilter] = useState<GalleryFilter>('all');
   const [lightbox, setLightbox] = useState<LightboxState | null>(null);
+
+  // Every album is its own book; choosing another one hands you that book, still shut.
+  const [openBook, setOpenBook] = useState<GalleryFilter | null>(null);
 
   const counts = useMemo(() => countByFilter(PHOTOS), []);
   const photos = useMemo(
@@ -159,11 +108,14 @@ export default function Gallery() {
         icon={Camera}
         eyebrow="Our Gallery"
         title="Moments We Treasure"
-        subtitle="Every picture tells a little piece of our story. Tap any photo to relive the memory behind it."
+        subtitle="Every picture tells a little piece of our story. Flip through our photo book, and tap any photo to relive the memory behind it."
       />
 
       <div className="mx-auto max-w-7xl">
-        <FilterBar active={filter} counts={counts} onChange={setFilter} />
+        <FilterBar active={filter} counts={counts} onChange={(next) => {
+          setOpenBook(null);
+          setFilter(next);
+        }} />
 
         <p className="mb-6 flex items-center justify-center gap-2 text-sm text-slate-500" aria-live="polite">
           <Images className="h-4 w-4 text-love-sky-deep" aria-hidden="true" />
@@ -178,16 +130,13 @@ export default function Gallery() {
             exit={{ opacity: 0, transition: { duration: 0.2 } }}
           >
             {photos.length > 0 ? (
-              <div className="columns-1 gap-5 sm:columns-2 lg:columns-3">
-                {photos.map((photo, index) => (
-                  <PhotoCard
-                    key={photo.id}
-                    photo={photo}
-                    index={index}
-                    onOpen={() => setLightbox({ index, direction: 1 })}
-                  />
-                ))}
-              </div>
+              <PhotoBook
+                photos={photos}
+                onOpen={(index) => setLightbox({ index, direction: 1 })}
+                album={filter}
+                closed={openBook !== filter}
+                onClosedChange={(closed) => setOpenBook(closed ? null : filter)}
+              />
             ) : (
               <div className="glass-card mx-auto flex max-w-md flex-col items-center rounded-3xl p-10 text-center">
                 <Heart className="h-8 w-8 fill-love-lilac text-love-lilac-deep" aria-hidden="true" />

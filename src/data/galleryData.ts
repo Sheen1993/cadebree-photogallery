@@ -126,20 +126,8 @@ export const OUR_SONG: BackgroundSong = {
 /* Gallery                                                            */
 /* ------------------------------------------------------------------ */
 
-/** In the order the filter tabs appear. */
+/** In the order the filter tabs appear: the same order as the timeline. */
 export const ALBUMS: readonly Album[] = [
-  {
-    id: 'boracay',
-    label: 'Boracay Escapade',
-    story:
-      'White sand, golden sunsets, muddy ATV rides, a kawa hot bath and flying high above the sea. Boracay gave us a little bit of everything.',
-  },
-  {
-    id: 'hongkong',
-    label: 'First International Trip',
-    story:
-      'Our first trip abroad together: Disneyland castles by day and by night, the Peak Tram and the city lights of Hong Kong.',
-  },
   {
     id: 'prenup',
     label: 'Our Prenup',
@@ -153,6 +141,12 @@ export const ALBUMS: readonly Album[] = [
       'December 27, 2024. The day our families became one and I got to call you my wife.',
   },
   {
+    id: 'hongkong',
+    label: 'First International Trip',
+    story:
+      'Our first trip abroad together: Disneyland castles by day and by night, the Peak Tram and the city lights of Hong Kong.',
+  },
+  {
     id: 'palawan',
     label: 'Palawan',
     story:
@@ -163,6 +157,12 @@ export const ALBUMS: readonly Album[] = [
     label: 'New Year’s Eve In',
     story:
       'No crowds, no traffic, and a strict pajama-shorts dress code. Just us, gold balloons, a table full of food and one very festive reindeer. Best party of 2026, and it was only January 1.',
+  },
+  {
+    id: 'boracay',
+    label: 'Boracay Escapade',
+    story:
+      'White sand, golden sunsets, muddy ATV rides, a kawa hot bath and flying high above the sea. Boracay gave us a little bit of everything.',
   },
   {
     id: 'camotes',

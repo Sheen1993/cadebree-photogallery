@@ -26,7 +26,8 @@ src/
 │   ├── AnniversaryCounter.tsx  # Live days / hours / minutes / seconds
 │   ├── FloatingHearts.tsx      # CSS-animated hearts and petals
 │   ├── Timeline.tsx            # GSAP ScrollTrigger story timeline
-│   ├── Gallery.tsx             # Filters + masonry grid
+│   ├── Gallery.tsx             # Album filters + photo book
+│   ├── PhotoBook.tsx           # Flippable pages
 │   ├── PhotoModal.tsx          # Lightbox (AnimatePresence, keys, swipe)
 │   ├── LoveNotes.tsx           # Flip-to-reveal polaroids and sticky notes
 │   ├── Footer.tsx
@@ -109,6 +110,7 @@ Album names, tab order and each album's story live in `ALBUMS`. `PHOTOS` is in d
 
 - **Heart pointer:** with a mouse, the cursor becomes a heart with a trail of little round faces (`public/glitter-faces/`), and a ring blooms over anything clickable. Touch screens are unaffected.
 - **Gallery filters:** All Photos, Boracay Escapade, First International Trip, Our Prenup, Our Wedding, Palawan, New Year’s Eve In, Camotes Getaway and Birthday Safari, each with a count.
+- **Photo book:** each album is its own closed book with its own cover, which swings open slowly when tapped. It shows two facing pages on wide screens and one on phones. Turn pages with the curled page corners, **← / →** or a swipe. Each turn plays a paper sound, generated in `src/utils/pageSound.ts`.
 - **Lightbox:** click any photo to open it. Browse with **← / →**, close with **Esc** or by clicking the backdrop, or swipe on touch devices. Focus stays inside the modal and returns to the photo when it closes.
 - **Love notes:** tap a card to flip it and reveal a promise.
 - **Reduced motion:** with the OS "reduce motion" setting on, the floating hearts, the GSAP scroll effects and the Framer Motion transitions are all turned off.
