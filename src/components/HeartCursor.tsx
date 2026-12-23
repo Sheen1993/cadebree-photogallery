@@ -4,12 +4,14 @@ import { motion, useMotionValue, useReducedMotion, useSpring } from 'framer-moti
 
 const CLICKABLE = 'a, button, [role="button"], input, select, textarea, label, summary';
 const TRAIL_COLORS = ['#90D5FF', '#DFC5FE', '#8B5CD6', '#FFB3CD', '#FFD76A'];
-const GLITTER_SHAPES = ['✦', '✧', '✦', '•', '♥'];
-const GLITTERS_PER_STEP = 3;
+/** Round cut-outs of our faces, used as the glitter: public/glitter-faces/face-N.png. */
+const FACES = Array.from({ length: 9 }, (_, i) => `${import.meta.env.BASE_URL}glitter-faces/face-${i + 1}.png`);
+let nextFace = 0;
+const GLITTERS_PER_STEP = 1;
 /** Milliseconds between sparkles while the pointer rests. */
 const IDLE_SPARKLE_MS = 250;
 /** Pixels the pointer travels between two bursts of glitter. */
-const TRAIL_GAP = 10;
+const TRAIL_GAP = 24;
 const HEART_PATH =
   'M12 21s-7.5-4.6-9.5-9.3C1 8.2 3.2 4.5 6.8 4.5c2.1 0 3.9 1.2 5.2 3 1.3-1.8 3.1-3 5.2-3 3.6 0 5.8 3.7 4.3 7.2C19.5 16.4 12 21 12 21z';
 
@@ -18,20 +20,24 @@ const pick = (items: readonly string[], fallback: string) =>
 
 /** Scatters one piece of glitter that twinkles, drifts down and removes itself. */
 function spawnGlitter(layer: HTMLElement, x: number, y: number) {
-  const glitter = document.createElement('span');
+  const glitter = document.createElement('img');
   const color = pick(TRAIL_COLORS, '#DFC5FE');
-  glitter.textContent = pick(GLITTER_SHAPES, '✦');
-  glitter.className = 'absolute leading-none';
+  // In turn rather than at random, so neighbouring faces are never the same.
+  glitter.src = FACES[nextFace++ % FACES.length] ?? '';
+  glitter.alt = '';
+  glitter.className = 'absolute rounded-full';
   glitter.style.left = `${x + (Math.random() - 0.5) * 16}px`;
   glitter.style.top = `${y + (Math.random() - 0.5) * 16}px`;
-  glitter.style.fontSize = `${8 + Math.random() * 12}px`;
-  glitter.style.color = color;
-  glitter.style.textShadow = `0 0 6px ${color}, 0 0 2px white`;
+  const size = 18 + Math.random() * 18;
+  glitter.style.width = `${size}px`;
+  glitter.style.height = `${size}px`;
+  // A coloured halo keeps it sparkly.
+  glitter.style.boxShadow = `0 0 0 1.5px white, 0 0 8px 3px ${color}`;
   layer.appendChild(glitter);
 
   const dx = (Math.random() - 0.5) * 70;
   const dy = (Math.random() - 0.3) * 60;
-  const spin = (Math.random() - 0.5) * 240;
+  const spin = (Math.random() - 0.5) * 90;
   const at = (share: number, scale: number) =>
     `translate(calc(-50% + ${dx * share}px), calc(-50% + ${dy * share}px)) scale(${scale}) rotate(${spin * share}deg)`;
 
@@ -48,7 +54,7 @@ function spawnGlitter(layer: HTMLElement, x: number, y: number) {
 
 /**
  * Replaces the mouse pointer with a heart, a soft ring that follows it and a
- * trail of glitter. Touch screens keep their normal behaviour.
+ * trail of glittering little faces. Touch screens keep their normal behaviour.
  */
 export default function HeartCursor() {
   const reduceMotion = useReducedMotion();
@@ -75,6 +81,10 @@ export default function HeartCursor() {
     if (!enabled) return;
     const root = document.documentElement;
     root.classList.add('has-heart-cursor');
+    // Fetch the faces up front so the first ones are not blank.
+    FACES.forEach((src) => {
+      new Image().src = src;
+    });
     let last = { x: 0, y: 0 };
     // True while the mouse is over the page.
     let present = false;

@@ -107,7 +107,7 @@ Album names, tab order and each album's story live in `ALBUMS`. `PHOTOS` is in d
 
 ## Interactions
 
-- **Heart pointer:** with a mouse, the cursor becomes a heart with a trail of glitter, and a ring blooms over anything clickable. Touch screens are unaffected.
+- **Heart pointer:** with a mouse, the cursor becomes a heart with a trail of little round faces (`public/glitter-faces/`), and a ring blooms over anything clickable. Touch screens are unaffected.
 - **Gallery filters:** All Photos, Boracay Escapade, First International Trip, Our Prenup, Our Wedding, Palawan, New Year’s Eve In, Camotes Getaway and Birthday Safari, each with a count.
 - **Lightbox:** click any photo to open it. Browse with **← / →**, close with **Esc** or by clicking the backdrop, or swipe on touch devices. Focus stays inside the modal and returns to the photo when it closes.
 - **Love notes:** tap a card to flip it and reveal a promise.
