@@ -674,7 +674,7 @@ export const PHOTOS: readonly Photo[] = [
   {
     ...photoFiles('boracay', 10, 1200, 1600),
     title: 'Café Stop',
-    caption: 'A coffee break between adventures.',
+    caption: 'A little break between adventures.',
     alt: 'Standing on stepping stones in a leafy café courtyard',
     date: '2026-03-06',
     location: 'Boracay',
@@ -1011,9 +1011,9 @@ export const LOVE_NOTES: readonly LoveNote[] = [
     id: 'smile',
     kind: 'polaroid',
     ...ownPhoto('hongkong-02'),
-    message: 'Your smile lights up my mood faster than coffee does.',
+    message: 'Your smile lights up my mood faster than any light switch.',
     punchline:
-      'And I really, really love coffee. Scientists have confirmed this. The scientist is me, and I am extremely biased.',
+      'No charger, no batteries, no electric bill. Scientists have confirmed this. The scientist is me, and I am extremely biased.',
     signature: 'Certified Smile Addict',
     rotation: 2,
   },
@@ -1044,7 +1044,7 @@ export const LOVE_NOTES: readonly LoveNote[] = [
     message: 'Sometimes I’m your drink maker, and every drink comes with extra love.',
     punchline:
       'Secret ingredient: love. Second secret ingredient: far too much sugar. Tips are accepted in hugs only, and I don’t give change.',
-    signature: 'Your Barista Husband',
+    signature: 'Your Drink Maker Husband',
     rotation: 2.5,
   },
   {

@@ -16,9 +16,8 @@ declare global {
  */
 type MusicStatus = 'loading' | 'waiting' | 'playing' | 'paused' | 'unavailable';
 
-const PAUSED_KEY = 'our-song-paused';
 const AUTOPLAY_CHECK_MS = 1500;
-const INTERACTION_EVENTS = ['pointerdown', 'keydown', 'touchend'] as const;
+const INTERACTION_EVENTS = ['pointerdown', 'keydown', 'touchend', 'click'] as const;
 
 let apiPromise: Promise<void> | null = null;
 
@@ -43,24 +42,6 @@ function loadYouTubeApi(): Promise<void> {
   return apiPromise;
 }
 
-// A visitor who paused the song keeps it paused on their next visit.
-function readPausedPreference(): boolean {
-  try {
-    return localStorage.getItem(PAUSED_KEY) === '1';
-  } catch {
-    return false;
-  }
-}
-
-function writePausedPreference(paused: boolean) {
-  try {
-    if (paused) localStorage.setItem(PAUSED_KEY, '1');
-    else localStorage.removeItem(PAUSED_KEY);
-  } catch {
-    // Storage unavailable (private mode, blocked site data): the preference just isn't remembered.
-  }
-}
-
 function EqualizerBars() {
   return (
     <span className="flex h-5 items-end gap-[3px]" aria-hidden="true">
@@ -80,7 +61,7 @@ export default function BackgroundMusic() {
   const hostRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const playerRef = useRef<YT.Player | null>(null);
-  const wantsMusicRef = useRef(!readPausedPreference());
+  const wantsMusicRef = useRef(true);
   const [status, setStatus] = useState<MusicStatus>('loading');
   const [showLabel, setShowLabel] = useState(false);
 
@@ -90,13 +71,15 @@ export default function BackgroundMusic() {
 
     let cancelled = false;
     let autoplayCheck: number | undefined;
+    let ready = false;
     // YouTube swaps this element for its iframe, so React must not own it.
     const mount = document.createElement('div');
     host.append(mount);
 
     const play = () => {
       const player = playerRef.current;
-      if (!player) return;
+      // The player's methods only exist once it is ready.
+      if (!player || !ready) return;
       player.unMute();
       player.playVideo();
     };
@@ -107,9 +90,12 @@ export default function BackgroundMusic() {
     function startOnInteraction(event: Event) {
       // The music button handles its own clicks; starting here as well would immediately undo them.
       if (event.target instanceof Node && buttonRef.current?.contains(event.target)) return;
-      removeInteractionListeners();
+      // Keep listening until the song is really playing (see onStateChange).
       if (wantsMusicRef.current) play();
     }
+
+    // Listen from the start, so opening the welcome screen counts even while the player loads.
+    INTERACTION_EVENTS.forEach((type) => window.addEventListener(type, startOnInteraction, { passive: true }));
 
     loadYouTubeApi()
       .then(() => {
@@ -134,19 +120,13 @@ export default function BackgroundMusic() {
           events: {
             onReady: ({ target }) => {
               if (cancelled) return;
+              ready = true;
               target.setVolume(OUR_SONG.volume);
-              if (!wantsMusicRef.current) {
-                setStatus('paused');
-                return;
-              }
               play();
               // Browsers silently refuse sound before the visitor interacts with the page.
               autoplayCheck = window.setTimeout(() => {
                 if (cancelled || target.getPlayerState() === YT.PlayerState.PLAYING) return;
                 setStatus('waiting');
-                INTERACTION_EVENTS.forEach((type) =>
-                  window.addEventListener(type, startOnInteraction, { passive: true }),
-                );
               }, AUTOPLAY_CHECK_MS);
             },
             onStateChange: ({ data, target }) => {
@@ -189,11 +169,9 @@ export default function BackgroundMusic() {
     if (!player) return;
     if (isPlaying) {
       wantsMusicRef.current = false;
-      writePausedPreference(true);
       player.pauseVideo();
     } else {
       wantsMusicRef.current = true;
-      writePausedPreference(false);
       player.unMute();
       player.playVideo();
     }

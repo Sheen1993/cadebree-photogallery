@@ -30,6 +30,7 @@ src/
 │   ├── PhotoModal.tsx          # Lightbox (AnimatePresence, keys, swipe)
 │   ├── LoveNotes.tsx           # Flip-to-reveal polaroids and sticky notes
 │   ├── Footer.tsx
+│   ├── HeartCursor.tsx         # Heart pointer, hover ring and trail
 │   ├── SectionHeading.tsx      # Shared section title
 │   └── FadeImage.tsx           # Image with shimmer placeholder + fallback
 ├── App.tsx
@@ -98,7 +99,7 @@ Everything lives in [`src/data/galleryData.ts`](src/data/galleryData.ts).
 
 Album names, tab order and each album's story live in `ALBUMS`. `PHOTOS` is in date order, so "All Photos" reads as your story from start to finish.
 
-**Background music:** the song is set in `OUR_SONG` in the same file (YouTube video ID, title, artist and volume). It plays through YouTube's own embedded player, hidden from view, and loops. Browsers block sound until the visitor interacts with the page, so if autoplay is blocked the song starts on the first click, tap or key press. A floating button in the bottom-right corner plays and pauses it, and a visitor's choice to pause is remembered on their next visit.
+**Background music:** the song is set in `OUR_SONG` in the same file (YouTube video ID, title, artist and volume). It plays through YouTube's own embedded player, hidden from view, and loops. Browsers block sound until the visitor interacts with the page, so the site opens on a welcome screen: tapping **Open our story** starts the song. A floating button in the bottom-right corner plays and pauses it.
 
 **Edit milestones and notes:** change `TIMELINE` and `LOVE_NOTES`. A note is either a `'polaroid'` (needs `image` and `imageAlt`) or a `'sticky'` (needs a `color`). TypeScript will flag any missing fields.
 
@@ -106,6 +107,7 @@ Album names, tab order and each album's story live in `ALBUMS`. `PHOTOS` is in d
 
 ## Interactions
 
+- **Heart pointer:** with a mouse, the cursor becomes a heart with a trail of glitter, and a ring blooms over anything clickable. Touch screens are unaffected.
 - **Gallery filters:** All Photos, Boracay Escapade, First International Trip, Our Prenup, Our Wedding, Palawan, New Year’s Eve In, Camotes Getaway and Birthday Safari, each with a count.
 - **Lightbox:** click any photo to open it. Browse with **← / →**, close with **Esc** or by clicking the backdrop, or swipe on touch devices. Focus stays inside the modal and returns to the photo when it closes.
 - **Love notes:** tap a card to flip it and reveal a promise.

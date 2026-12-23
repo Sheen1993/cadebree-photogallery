@@ -27,6 +27,12 @@
   }
 }
 
+/* Set by HeartCursor, only for mouse users, while it draws its own pointer. */
+.has-heart-cursor,
+.has-heart-cursor * {
+  cursor: none !important;
+}
+
 @layer components {
   .glass-card {
     @apply border border-white/40 bg-white/70 shadow-xl backdrop-blur-md;
